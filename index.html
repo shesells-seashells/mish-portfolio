@@ -1187,6 +1187,60 @@ html.lbx-open body > *:not(.lbx){ visibility:hidden; content-visibility:hidden; 
   .toast b{ font-weight:500; color:var(--text-muted); }
   @media (max-width:560px){ .toast{ bottom:18px; font-size:0.72rem; padding:11px 15px 11px 12px; } }
   @media (prefers-reduced-motion: reduce){ .toast{ transition:none; } }
+
+/* ---------- wide screens (32" monitors and up): visuals break out, text keeps its measure ---------- */
+@media (min-width:1800px){
+  .wrap{ max-width:1400px; }
+  .landing-name{ font-size:min(6vw, 11rem); }
+  .landing-role{ font-size:1.55rem; }
+  .hero-lead p{ font-size:min(2.6vw, 4.3rem); }
+  .project-title{ font-size:clamp(1.6rem, 1.9vw, 2.6rem); }
+  .project-desc{ font-size:1.12rem; }
+
+  .cs-body{ grid-template-columns:240px minmax(0,1520px); gap:88px; padding-inline:64px; }
+  .cs-main{ max-width:1520px; padding-left:0; padding-right:0; }
+  .cs-toc a{ font-size:1.12rem; }
+  .cs-toc ol{ gap:14px; }
+
+  #case-study .cs-company-row, #case-study .cs-title, #case-study .cs-summary, #case-study .cs-details, #case-study .lang-tags,
+  #case-study .cs-section > .label, #case-study .cs-section > h3, #case-study .cs-section > h4,
+  #case-study .cs-section > p, #case-study .cs-section > ul, #case-study .cs-section > aside{ max-width:46em; }
+
+  #case-study .cs-title{ font-size:4rem; }
+  #case-study .cs-summary{ font-size:1.38rem; }
+  #case-study .cs-details{ font-size:.9rem; }
+  #case-study .label{ font-size:.8rem; }
+  #case-study .cs-section h3{ font-size:2.4rem; margin-bottom:22px; }
+  #case-study .cs-section p, #case-study .cs-list li{ font-size:1.2rem; line-height:1.6; }
+  #case-study .cs-beat{ font-size:1.38rem; }
+  #case-study .cs-show-t{ font-size:1.3rem; }
+  #case-study .cs-show-cols{ gap:8px 56px; }
+  #case-study .cs-show-cols p{ font-size:1.1rem; max-width:40em; }
+  #case-study .cs-show-txt{ margin-top:24px; }
+
+  /* keep the tallest visuals inside the screen height */
+  #case-study .promo{ max-width:min(100%, calc((100vh - 170px) * 1.544)); }
+  #case-study .cs-hero--compare{ max-width:min(100%, calc((100vh - 170px) * 1.437)); }
+  #case-study .promo-cap{ left:22px; top:22px; padding:12px 20px 12px 16px; gap:12px; font-size:1.1rem; }
+  #case-study .promo-cap b{ font-size:.82rem; }
+  #case-study .promo.pf .promo-cap{ border-radius:18px; }
+  #case-study .promo-play{ right:22px; bottom:24px; width:48px; height:48px; }
+}
+@media (min-width:2300px){
+  .wrap{ max-width:1640px; }
+  .cs-body{ grid-template-columns:260px minmax(0,1700px); gap:104px; }
+  .cs-main{ max-width:1700px; }
+  #case-study .cs-title{ font-size:4.6rem; }
+  #case-study .cs-summary{ font-size:1.5rem; }
+  #case-study .cs-section h3{ font-size:2.75rem; }
+  #case-study .cs-section p, #case-study .cs-list li{ font-size:1.32rem; }
+  #case-study .cs-beat{ font-size:1.5rem; }
+  #case-study .cs-show-t{ font-size:1.42rem; }
+  #case-study .cs-show-cols p{ font-size:1.2rem; }
+  .cs-toc a{ font-size:1.2rem; }
+  #case-study .promo-cap{ font-size:1.25rem; }
+  #case-study .promo-cap b{ font-size:.9rem; }
+}
 </style>
 
 <div id="progress-rail"><div id="progress-fill"></div></div>
